@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Cadastro de Roupas</title>
+<style>
+:root {
+  --bg:#f7f8fb;
+  --card:#ffffff;
+  --accent:#0f62fe;
+  --muted:#6b7280;
+  --radius:12px;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+body {
+  margin:0;
+  padding:24px;
+  background:linear-gradient(180deg,var(--bg),#eef2ff);
+  color:#111827;
+}
+.container {
+  max-width:1300px;
+  margin:0 auto;
+}
+header {
+  display:flex;
+  align-items:center;
+  gap:16px;
+  margin-bottom:18px;
+}
+header h1 { margin:0; font-size:1.4rem; }
+.main-grid {
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:20px;
+}
+.card {
+  background:var(--card);
+  border-radius:var(--radius);
+  padding:18px;
+  box-shadow:0 6px 18px rgba(15,34,58,0.06);
+}
+form.card {
+  display:grid;
+  gap:16px;
+}
+.full { grid-column: 1 / -1; }
+label { display:block; font-size:.88rem; margin-bottom:6px; color:var(--muted); }
+input[type="text"], input[type="number"], input[type="date"], select, textarea {
+  width:100%;
+  padding:10px 12px;
+  border:1px solid #e6e9ef;
+  border-radius:8px;
+  font-size:0.95rem;
+  box-sizing:border-box;
+  background:#fff;
+}
+textarea { min-height:100px; resize:vertical; }
+.field { margin-bottom:12px; }
+.inline-row { display:flex; gap:12px; }
+.inline-row .field { flex:1; margin-bottom:0; }
+.small { font-size:.82rem; color:var(--muted); margin-top:6px; }
+.btn {
+  background:var(--accent);
+  color:#fff;
+  border:none;
+  padding:10px 14px;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:600;
+}
+.btn.secondary {
+  background:#eef2ff;
+  color:var(--accent);
+  border:1px solid #d6e4ff;
+}
+.table-container {
+  overflow-x:auto;
+}
+table {
+  width:100%;
+  border-collapse:collapse;
+  font-size:0.93rem;
+}
+th, td {
+  text-align:left;
+  padding:10px 8px;
+  border-bottom:1px solid #e9eef8;
+}
+th {
+  background:#f3f6ff;
+  font-weight:600;
+  color:#374151;
+}
+tr:hover {
+  background:#f9fbff;
+}
+@media (max-width:880px) {
+  .main-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Cadastro de Roupas</h1>
+    <div style="color:var(--muted);font-size:.95rem">Formulário simples para registrar peças no catálogo</div>
+  </header>
+
+  <div class="main-grid">
+		<!-- FORMULÁRIO -->
+		<form id="cadForm" class="card" autocomplete="off">
+			<div class="field full">
+				<label for="nome">Nome da peça *</label>
+				<input id="nome" name="nome" type="text"  placeholder="Ex.: Camiseta básica masculina" />
+				<div class="small" id="nomeHelp">Informe um nome claro e curto.</div>
+			</div>
+
+			<div class="inline-row">
+				<div class="field">
+				<label for="sku">SKU</label>
+				<input id="sku" name="sku" type="text" placeholder="Ex.: CMTS-BSC-001" />
+				</div>
+				<div class="field">
+				<label for="marca">Marca</label>
+				<input id="marca" name="marca" type="text" placeholder="Ex.: MinhaMarca" />
+				</div>
+			</div>
+
+			<div class="inline-row">
+				<div class="field">
+				<label for="categoria">Categoria *</label>
+				<select id="categoria" name="categoria">
+					<option value="">Selecione</option>
+					<option value="camiseta">Camiseta</option>
+					<option value="calca">Calça</option>
+					<option value="vestido">Vestido</option>
+					<option value="moletom">Moletom</option>
+					<option value="acessorio">Acessório</option>
+				</select>
+				</div>
+				<div class="field">
+				<label for="genero">Gênero</label>
+				<select id="genero" name="genero">
+					<option value="unissex">Unissex</option>
+					<option value="masculino">Masculino</option>
+					<option value="feminino">Feminino</option>
+					<option value="infantil">Infantil</option>
+				</select>
+				</div>
+			</div>
+
+			<div class="field">
+				<label for="tamanho">Tamanhos disponíveis *</label>
+				<input id="tamanho" name="tamanho" type="text" placeholder="Ex.: P, PP, M, G, GG, EXG" />
+			</div>
+
+			<div class="inline-row">
+				<div class="field">
+					<label for="cor">Cor</label>
+					<input id="cor" name="cor" type="text" placeholder="Ex.: Preto, Azul-marinho" />
+				</div>
+				<div class="field">
+					<label for="material">Material</label>
+					<input id="material" name="material" type="text" placeholder="Ex.: Algodão 100%" />
+				</div>
+			</div>
+
+			<div class="inline-row">
+				<div class="field">
+					<label for="preco">Preço (R$) *</label>
+					<input id="preco" name="preco" type="number" step="0.01" min="0"  placeholder="Ex.: 79.90" />
+				</div>
+				<div class="field">
+					<label for="quantidade">Quantidade em estoque *</label>
+					<input id="quantidade" name="quantidade" type="number" min="0"  placeholder="Ex.: 24" />
+				</div>
+			</div>
+
+			<div class="field">
+				<label for="codBarras">Código de barras / EAN</label>
+				<input id="cod_barras" name="cod_barras" type="text" placeholder="Ex.: 7891234567890" />
+			</div>
+
+			<div class="field">
+				<label for="descricao">Descrição</label>
+				<textarea id="descricao" name="descricao" placeholder="Descrição detalhada da peça..."></textarea>
+			</div>
+
+			<div class="field">
+				<label for="tags">Tags (separadas por vírgula)</label>
+				<input id="tags" name="tags" type="text" placeholder="Ex.: básico,verão,algodão" />
+			</div>
+
+			<div class="inline-row">
+				<div class="field">
+					<label for="dataCadastro">Data de cadastro</label>
+					<input id="data_cadastro" name="data_cadastro" type="date" value="" />
+				</div>
+				<div class="field">
+					<label for="ativo">Disponível para venda</label>
+					<select id="ativo" name="ativo">
+						<option value="true">Sim</option>
+						<option value="false">Não</option>
+					</select>
+				</div>
+			</div>
+
+			<div class="field full" style="margin-top:6px;">
+				<button type="submit" class="btn">Salvar peça</button>
+				<button type="button" id="limpar" class="btn secondary" style="margin-left:8px;">Limpar</button>
+			</div>
+		</form>
+
+		<!-- TABELA DE LISTAGEM -->
+		<div class="card table-container">
+		<h2 style="margin-top:0;">Lista de Roupas</h2>
+		<table>
+			<thead>
+			<tr>
+				<th>Nome</th>
+				<th>Categoria</th>
+				<th>Preço</th>
+				<th>Qtd</th>
+				<th>Disponível</th>
+			</tr>
+			</thead>
+			<tbody id="tabelaRoupas">
+			</tbody>
+		</table>
+		</div>
+	</div>
+</div>
+
+<script>
+	document.getElementById('cadForm').addEventListener('submit', function(event) {
+		event.preventDefault();
+		// Aqui você pode adicionar a lógica para processar o cadastro
+
+		const nome = document.getElementById('nome').value;
+		const sku = document.getElementById('sku').value;
+		const marca = document.getElementById('marca').value;
+		const categoria = document.getElementById('categoria').value;
+		const genero = document.getElementById('genero').value;
+		const tamanho = document.getElementById('tamanho').value;
+		const cor = document.getElementById('cor').value;
+		const material = document.getElementById('material').value;
+		const preco = document.getElementById('preco').value;
+		const qtd = document.getElementById('quantidade').value;
+		const cod_barras = document.getElementById('cod_barras').value;
+		const descricao = document.getElementById('descricao').value;
+		const tags = document.getElementById('tags').value;
+		const data_cadastro = document.getElementById('data_cadastro').value;
+		const ativo = document.getElementById('ativo').value;
+
+		const url = 'http://localhost:3000/cadastrar';
+		fetch(url, {
+			method: 'POST',
+			headers: {
+				'Content-Type': 'application/json'
+			},
+			body: JSON.stringify({
+				nome: nome, 
+				sku:sku, 
+				marca: marca,
+				categoria: categoria,
+				genero: genero,
+				tamanho: tamanho,
+				cor: cor,
+				material: material,
+				preco: preco, 
+				quantidade: qtd,
+				cod_barras: cod_barras,
+				descricao: descricao,
+				tags: tags,
+				data_cadastro: data_cadastro,
+				ativo: ativo
+			})
+		})
+		.then(response => response.json())
+		.then(data => {
+			console.log('Sucesso:', data);
+		}).catch((error) => {
+			console.error('Erro:', error);
+		});
+	});
+
+	fetch('http://localhost:3000/listar', {
+		method: 'GET',
+		headers: {
+			'Content-Type': 'application/json'
+		}
+	})
+	.then(response => response.json())
+	.then(data => {
+		console.log('Sucesso:', data);
+		let html = '';
+		for (let index = 0; index < data.length; index++) {
+			const element = data[index];
+
+			html += `<tr>
+				<td>${element.nome}</td>
+				<td>${element.categoria}</td>
+				<td>R$ ${element.preco}</td>
+				<td>${element.quantidade}</td>
+				<td>${element.ativo == 1 ? 'Sim' : 'Não'}</td>
+			`;
+		}
+		document.getElementById('tabelaRoupas').innerHTML = html;
+	})
+	.catch(error => console.error('Erro:', error));
+</script>
+</body>
+</html>
